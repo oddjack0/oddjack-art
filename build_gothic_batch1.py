@@ -13,6 +13,12 @@ other 18 batch-1 cards.
 import html
 import json
 import os
+GC = ('<script data-goatcounter="https://oddjack.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n'
+      '<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");'
+      'if(!a||!window.goatcounter||!window.goatcounter.count)return;var h=a.href,'
+      'd=h.indexOf("ko-fi.com")>-1?"kofi":h.indexOf("redbubble.com")>-1?"redbubble":null;if(!d)return;'
+      'var p=location.pathname.replace(/^\\/oddjack-art\\//,"").replace(/^\\/|\\/$/g,"").replace(/\\//g,"-")||"home";'
+      'window.goatcounter.count({path:"out-"+d+"-"+p,title:"Outbound "+d+" from "+location.pathname,event:true});});</script>\n')
 import subprocess
 import sys
 
@@ -107,7 +113,7 @@ def main():
   "offers": {{"@type": "Offer", "priceCurrency": "USD", "price": "2.0",
     "availability": "https://schema.org/InStock", "url": "{d["kofi"]}"}}
 }}
-</script></head>
+</script>{GC}</head>
 <body>
 {header.split("<main")[0].split("<body>")[1]}
 <main class="wrap">
@@ -156,7 +162,7 @@ def main():
 <meta property="og:url" content="{idx_url}">
 <meta property="og:image" content="{idx_img}">
 <style>{css}</style>
-</head>
+{GC}</head>
 <body>
 {header.split("<main")[0].split("<body>")[1]}
 <main class="wrap">

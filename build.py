@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """Build the Odd-jack SEO static site. Rebuild with: python3 build.py"""
 import json, os, re, shutil, html, datetime
+GC = ('<script data-goatcounter="https://oddjack.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n'
+      '<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");'
+      'if(!a||!window.goatcounter||!window.goatcounter.count)return;var h=a.href,'
+      'd=h.indexOf("ko-fi.com")>-1?"kofi":h.indexOf("redbubble.com")>-1?"redbubble":null;if(!d)return;'
+      'var p=location.pathname.replace(/^\\/oddjack-art\\//,"").replace(/^\\/|\\/$/g,"").replace(/\\//g,"-")||"home";'
+      'window.goatcounter.count({path:"out-"+d+"-"+p,title:"Outbound "+d+" from "+location.pathname,event:true});});</script>\n')
 
 BASE_URL = "https://oddjack0.github.io/oddjack-art/"
 SHOP_URL = "https://ko-fi.com/oddjack/shop"
@@ -167,7 +173,7 @@ def head(title, desc, path, img=None, extra=""):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{esc(url)}">{img_tag}
 <style>{CSS}</style>
-{extra}</head>
+{extra}{GC}</head>
 <body>
 <header><div class="wrap"><a class="logo" href="{BASE_URL}">ODD-JACK ART</a><nav><a href="{BASE_URL}halloween/">Halloween</a><a href="{BASE_URL}cat-wallpapers/">Wallpapers</a><a href="{BASE_URL}printable-wall-art/">Prints</a><a href="{BASE_URL}niches/">Niches</a><a href="{BASE_URL}daily/">Daily Drops</a><a href="{RB_SHOP}" rel="noopener">Redbubble</a><a href="{SHOP_URL}" rel="noopener">Ko-fi Shop</a></nav></div></header>
 """

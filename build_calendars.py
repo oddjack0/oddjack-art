@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """Generate 4 calendar hub pages for oddjack-art (2027 wall calendars)."""
 import os, html
+GC = ('<script data-goatcounter="https://oddjack.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n'
+      '<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");'
+      'if(!a||!window.goatcounter||!window.goatcounter.count)return;var h=a.href,'
+      'd=h.indexOf("ko-fi.com")>-1?"kofi":h.indexOf("redbubble.com")>-1?"redbubble":null;if(!d)return;'
+      'var p=location.pathname.replace(/^\\/oddjack-art\\//,"").replace(/^\\/|\\/$/g,"").replace(/\\//g,"-")||"home";'
+      'window.goatcounter.count({path:"out-"+d+"-"+p,title:"Outbound "+d+" from "+location.pathname,event:true});});</script>\n')
 
 BASE_URL = "https://oddjack0.github.io/oddjack-art/"
 SITE = os.path.dirname(os.path.abspath(__file__))
@@ -172,7 +178,7 @@ def build_calendar_page(cal):
             f"<meta property=\"og:description\" content=\"{esc(cal['blurb'])}\">\n"
             f"<meta property=\"og:url\" content=\"{url}\">\n"
             f"<meta property=\"og:image\" content=\"{BASE_URL}images/{cover_web}\">\n"
-            f"<style>{CSS}</style>\n{schema}</head>\n<body>\n{NAV}\n{body}{FOOTER}\n</body>\n</html>")
+            f"<style>{CSS}</style>\n{schema}{GC}</head>\n<body>\n{NAV}\n{body}{FOOTER}\n</body>\n</html>")
     open(os.path.join(page_dir, "index.html"), "w").write(page)
     print("page:", url)
     return url
@@ -192,7 +198,7 @@ def build_hub(urls):
             f"<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
             f"<title>2027 Wall Calendars — Printable PDF Calendars | Odd-jack</title>\n"
             f"<meta name=\"description\" content=\"Printable 2027 wall calendars by Odd-jack: grumpy cats, gothmas cats, cute animals and dogs. 25-page PDFs, instant download.\">\n"
-            f"<link rel=\"canonical\" href=\"{BASE_URL}calendars/\">\n<style>{CSS}</style></head>\n"
+            f"<link rel=\"canonical\" href=\"{BASE_URL}calendars/\">\n<style>{CSS}</style>{GC}</head>\n"
             f"<body>\n{NAV}\n<main class=\"wrap\">\n"
             f"<p class=\"crumb\"><a href=\"{BASE_URL}\">Home</a> › 2027 Calendars</p>\n"
             f"<h1>2027 Wall Calendars</h1>\n"
