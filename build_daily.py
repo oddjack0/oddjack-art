@@ -87,14 +87,19 @@ def main():
 
     for d in designs:
         web = os.path.join(IMG_DIR, d["webimg"])
-        if not os.path.exists(web):
-            im = Image.open(d["src"]).convert("RGB")
-            w, h = im.size
-            s = min(w, h)
-            im = im.crop(((w - s) // 2, (h - s) // 2, (w + s) // 2, (h + s) // 2))
-            im = im.resize((1920, 1920), Image.LANCZOS)
-            im.save(web, "JPEG", quality=88)
-            print("web img", d["webimg"])
+        # Always regenerate: a stale black-background JPG from the old
+        # convert("RGB") path (transparent art -> black) must not survive
+        # via the exists-check. Composite transparency on cream, matching
+        # the Dec 19 pre-built web images.
+        im = Image.open(d["src"]).convert("RGBA")
+        w, h = im.size
+        s = min(w, h)
+        im = im.crop(((w - s) // 2, (h - s) // 2, (w + s) // 2, (h + s) // 2))
+        im = im.resize((1920, 1920), Image.LANCZOS)
+        bg = Image.new("RGB", im.size, (241, 235, 221))
+        bg.paste(im, mask=im.split()[-1])
+        bg.save(web, "JPEG", quality=88)
+        print("web img", d["webimg"])
         page_url = f"{SITE}/daily/{d['slug']}/"
         img_url = f"{SITE}/images/{d['webimg']}"
         short = esc(d["blurb"][:150] + "…")
