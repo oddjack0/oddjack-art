@@ -107,7 +107,7 @@ footer .copy{text-align:center;color:#5c5878;font-size:.8rem;margin:2rem 0 0;pad
 @media(max-width:700px){footer .fgrid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}"""
 
 NAV = (f'<header><div class="wrap"><a class="logo" href="{BASE_URL}">ODD-JACK ART</a><nav>'
-       f'<a href="{BASE_URL}halloween/">Halloween</a><a href="{BASE_URL}cat-wallpapers/">Wallpapers</a>'
+       f'<a href="{BASE_URL}bundles/">Bundles</a><a href="{BASE_URL}cat-wallpapers/">Wallpapers</a>'
        f'<a href="{BASE_URL}printable-wall-art/">Prints</a><a href="{BASE_URL}niches/">Niches</a>'
        f'<a href="{BASE_URL}daily/">Daily Drops</a>'
        f'<a href="https://www.redbubble.com/people/Odd-jack/shop" rel="noopener">Redbubble</a>'

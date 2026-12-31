@@ -175,7 +175,7 @@ def head(title, desc, path, img=None, extra=""):
 <style>{CSS}</style>
 {extra}{GC}</head>
 <body>
-<header><div class="wrap"><a class="logo" href="{BASE_URL}">ODD-JACK ART</a><nav><a href="{BASE_URL}halloween/">Halloween</a><a href="{BASE_URL}cat-wallpapers/">Wallpapers</a><a href="{BASE_URL}printable-wall-art/">Prints</a><a href="{BASE_URL}niches/">Niches</a><a href="{BASE_URL}daily/">Daily Drops</a><a href="{RB_SHOP}" rel="noopener">Redbubble</a><a href="{SHOP_URL}" rel="noopener">Ko-fi Shop</a></nav></div></header>
+<header><div class="wrap"><a class="logo" href="{BASE_URL}">ODD-JACK ART</a><nav><a href="{BASE_URL}bundles/">Bundles</a><a href="{BASE_URL}cat-wallpapers/">Wallpapers</a><a href="{BASE_URL}printable-wall-art/">Prints</a><a href="{BASE_URL}niches/">Niches</a><a href="{BASE_URL}daily/">Daily Drops</a><a href="{RB_SHOP}" rel="noopener">Redbubble</a><a href="{SHOP_URL}" rel="noopener">Ko-fi Shop</a></nav></div></header>
 """
 
 FOOTER = f"""<footer><div class="wrap"><div class="fgrid">

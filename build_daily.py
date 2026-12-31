@@ -11,6 +11,8 @@ Usage:
   after the publisher run to replace coming-soon CTAs.
 """
 import html, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import seo  # shared SEO enrichment (Option #17): long-tail title, schema, FAQ
 GC = ('<script data-goatcounter="https://oddjack.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n'
       '<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");'
       'if(!a||!window.goatcounter||!window.goatcounter.count)return;var h=a.href,'
@@ -79,6 +81,9 @@ def main():
         designs.append({"title": m["title"], "slug": slug, "src": src,
                         "blurb": m.get("description", ""),
                         "tags": ", ".join(m.get("tags", [])),
+                        "tag_list": m.get("tags", []),
+                        "lane": seo.classify(m["title"], m.get("tags", []),
+                                             m.get("lane", "")),
                         "webimg": f"daily-{slug}-web.jpg",
                         "rb": u.get("rb"), "kofi": u.get("kofi")})
 
@@ -121,33 +126,32 @@ def main():
         for r in recent:
             cards.append(f'<a class="card" href="{SITE}/daily/{r["slug"]}/"><img src="{SITE}/images/{r["webimg"]}" alt="{esc(r["title"])}" loading="lazy"><div class="t">{esc(r["title"])}</div><div class="p">$2.00</div></a>')
         grid = "".join(cards)
-        ld_url = d["rb"] or d["kofi"] or page_url
+        seo_data = {"slug": d["slug"], "title": d["title"], "lane": d["lane"],
+                    "description": d["blurb"], "tags": d["tag_list"],
+                    "kofi": d["kofi"], "rb": d["rb"], "img_url": img_url,
+                    "page_url": page_url, "date": date}
+        page_title = esc(seo.seo_title(d["title"], d["tag_list"], d["lane"]))
+        meta_desc = esc(seo.meta_description(d["blurb"], d["title"],
+                                             d["tag_list"], d["lane"]))
+        related = [{"slug": o["slug"], "title": o["title"]}
+                   for o in designs if o["slug"] != d["slug"]]
+        related += [{"slug": r["slug"], "title": r["title"]} for r in recent]
+        enrichment = seo.enrichment_html(seo_data, related[:4])
         page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(d["title"])} — Daily Drop | Odd-jack</title>
-<meta name="description" content="{short}">
+<title>{page_title}</title>
+<meta name="description" content="{meta_desc}">
 <link rel="canonical" href="{page_url}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="{esc(d["title"])} — Daily Drop | Odd-jack">
-<meta property="og:description" content="{short}">
+<meta property="og:title" content="{page_title}">
+<meta property="og:description" content="{meta_desc}">
 <meta property="og:url" content="{page_url}">
 <meta property="og:image" content="{img_url}">
 <style>{css}</style>
-<script type="application/ld+json">
-{{
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "name": {json.dumps(d["title"])},
-  "image": "{img_url}",
-  "description": {json.dumps(d["blurb"][:160] + "…")},
-  "brand": {{"@type": "Brand", "name": "Odd-jack"}},
-  "offers": {{"@type": "Offer", "priceCurrency": "USD", "price": "2.0",
-    "availability": "https://schema.org/InStock", "url": "{ld_url}"}}
-}}
-</script>{GC}</head>
+{seo.jsonld(seo_data)}{GC}</head>
 <body>
 {header.split("<main")[0].split("<body>")[1]}
 <main class="wrap">
@@ -164,6 +168,7 @@ def main():
 <p class="tags">Tags: {esc(d["tags"])}</p>
 </div>
 </div>
+{enrichment}
 <h2>More daily drops</h2>
 <div class="grid">{grid}</div>
 </main>{footer}
@@ -175,6 +180,21 @@ def main():
         with open(os.path.join(outdir, "index.html"), "w") as f:
             f.write(page)
         print("wrote", d["slug"], "| rb:", d["rb"] or "PENDING", "| kofi:", d["kofi"] or "PENDING")
+
+    # Register enriched lane pages so regen-sitemap keeps them at 0.9.
+    manifest_path = os.path.join(REPO, "seo-enriched.json")
+    manifest = {"pages": []}
+    if os.path.exists(manifest_path):
+        manifest = json.load(open(manifest_path))
+    known = {r["slug"] for r in manifest.get("pages", [])}
+    for d in designs:
+        if d["lane"] != "other" and d["slug"] not in known:
+            manifest["pages"].append(
+                {"slug": d["slug"], "url": f"{SITE}/daily/{d['slug']}/",
+                 "lane": d["lane"], "title": d["title"], "enriched": date})
+    with open(manifest_path, "w") as f:
+        json.dump(manifest, f, indent=2)
+        f.write("\n")
 
     if do_map:
         with open(MAP, "a") as f:
