@@ -208,7 +208,7 @@ def faq_items(d):
     audience = longtail_phrase(title, tags, lane)
     items.append((
         "Who is it a good gift for?",
-        f"The {audience[0].lower() + audience[1:]} crowd, first of all — it was "
+        f"The {_subject_phrase(audience)} crowd, first of all — it was "
         f"tagged for searches like {', '.join(tags[:3])}. If that description "
         f"fits someone you know, {_subject_phrase(subject)} will do the rest."))
     items.append((
